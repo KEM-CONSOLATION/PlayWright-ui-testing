@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { NavigationPage } from "../page-objects/navigation-page";
+import { FormLayoutsPage } from "../page-objects/form-layouts-page";
+import { DatepickerPage } from "../page-objects/datepicker-page";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("https://playground.bondaracademy.com/");
@@ -34,3 +36,16 @@ test ('Navigate to form layouts page', async ({ page }) => {
   await navigateTo.toastrPage();
 });
 
+
+test('Parametrized page objects method', async ({ page }) => {
+  const navigateTo = new NavigationPage(page);
+  const formLayoutsPage = new FormLayoutsPage(page);
+  const datepickerPage = new DatepickerPage(page);
+
+  await navigateTo.formLayoutsPage();
+  await formLayoutsPage.submitUsingTheGridForm('test@test.com', 'password', 'Option 1');
+  await formLayoutsPage.submitInlineForm('CONSOLATION ', 'test@test.com', true);
+  await navigateTo.datePickerPage();
+  await datepickerPage.selectCommonDatePickerDateFromToday(100);
+  await datepickerPage.selectDatePickerWithDateRangeFromToday(7, 20);
+});
