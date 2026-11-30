@@ -1,14 +1,16 @@
 import { Locator, Page } from "@playwright/test";
 import { step } from "../helpers/test-step-decorator";
-export class NavigationPage {
-  private readonly page: Page;
+import { HelperBase } from "./helper-base";
+
+export class NavigationPage extends HelperBase {
+  // private readonly page: Page;
   readonly formLayoutsMenu: Locator;
   readonly toasterMenu: Locator;
   readonly tooltipMenu: Locator;
   readonly smartTableMenu: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.smartTableMenu = page.getByText("Smart Table");
     this.toasterMenu = page.getByText("Toastr");
     this.tooltipMenu = page.getByText("Tooltip");
@@ -19,6 +21,8 @@ export class NavigationPage {
   async formLayoutsPage() {
     await this.selectGroupMenuItem("Forms");
     await this.formLayoutsMenu.click();
+    const toastMessgae = await this.getToastrMessage();
+    console.log(toastMessgae);
   }
 
   @step

@@ -1,10 +1,11 @@
 import { expect, Page } from "@playwright/test";
 import { step } from "../helpers/test-step-decorator";
-export class DatepickerPage {
-  private readonly page: Page;
+import { HelperBase } from "./helper-base";
+export class DatepickerPage extends HelperBase {
+  // private readonly page: Page;
 
   constructor(page: Page) {
-    this.page = page;
+   super(page)
   }
 
   @step

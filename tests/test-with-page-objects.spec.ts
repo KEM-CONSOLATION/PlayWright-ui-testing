@@ -41,4 +41,5 @@ const pageManager = new PageManager(page);
   await pageManager.navigateTo.datePickerPage();
   await pageManager.datepickerPage.selectCommonDatePickerDateFromToday(100);
   await pageManager.datepickerPage.selectDatePickerWithDateRangeFromToday(7, 20);
+  await pageManager.navigateTo.smartTablePage()
 });

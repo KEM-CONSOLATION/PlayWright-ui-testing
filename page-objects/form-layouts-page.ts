@@ -1,10 +1,12 @@
 import { Page } from "@playwright/test";
 import { step } from "../helpers/test-step-decorator";
-export class FormLayoutsPage {
-    readonly page: Page;
+import { HelperBase } from "./helper-base";
+
+export class FormLayoutsPage extends HelperBase {
+    // readonly page: Page;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page)
     }
 
     @step
