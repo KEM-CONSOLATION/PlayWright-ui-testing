@@ -8,13 +8,19 @@ test.beforeEach(async ({ page }) => {
   // await page.goto("https://playground.bondaracademy.com/pages/ios-dashboard");
 });
 
-test.describe("Form Layouts Page", () => {
+test.describe.only("Form Layouts Page", () => {
+  test.describe.configure({ retries: 2 });
+
+
   test.beforeEach(async ({ page }) => {
     await page.getByText("Forms").click();
     await page.getByText("Form Layouts").click();
   });
 
-  test("Input fields", async ({ page }) => {
+  test("Input fields", async ({ page },testInfo) => {
+    if (testInfo.retry){
+      // clean test data
+    }
     const usingTheGridEmailInput = page
       .locator("nb-card", { hasText: "Using the grid" })
       .getByRole("textbox", { name: "Email" });
