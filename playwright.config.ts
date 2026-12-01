@@ -7,9 +7,9 @@ import { defineConfig, devices } from "@playwright/test";
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, process.env.TEST_ENV ? `.env.${process.env.TEST_ENV}` : '.env') });
 
 // macOS 27+ TCC blocks Playwright Firefox from ~/Library/Application Support/Firefox
 // (microsoft/playwright#42768). Point Gecko at a writable home instead.
@@ -40,10 +40,11 @@ export default defineConfig({
   use: {
     actionTimeout: 12000,
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: process.env.URL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
+    video: "on",
   },
 
   /* Configure projects for major browsers */

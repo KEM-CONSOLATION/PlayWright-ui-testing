@@ -3,7 +3,7 @@ import { PageManager } from "../page-objects/page-manager";
 import { faker } from "@faker-js/faker";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("https://playground.bondaracademy.com/");
+  await page.goto("/");
 });
 
 test("Navigate to form Layouts Page", async ({ page }) => {
@@ -36,7 +36,7 @@ test("Navigate to form layouts page", async ({ page }) => {
   );
 });
 
-test("Parametrized page objects method", async ({ page }) => {
+test.only("Parametrized page objects method", async ({ page }) => {
   const pageManager = new PageManager(page);
 
   const randomFullName = faker.person.fullName();
@@ -44,14 +44,20 @@ test("Parametrized page objects method", async ({ page }) => {
   const randomPassword = faker.internet.password();
   const randomOption = faker.helpers.arrayElement(["Option 1", "Option 2", "Option 3"]);
 
+
   await pageManager.navigateTo.formLayoutsPage(); 
   await pageManager.formLayoutsPage.submitUsingTheGridForm(randomEmail, randomPassword, randomOption);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: "screenshots/form-layouts-page.png" });
+  const formlayoutPageBuffer = await page.screenshot();
+  // console.log(formlayoutPageBuffer.toString("base64"));
   await pageManager.formLayoutsPage.submitInlineForm(randomFullName, randomEmail, true);
-  // await pageManager.navigateTo.datePickerPage();
-  // await pageManager.datepickerPage.selectCommonDatePickerDateFromToday(100);
-  // await pageManager.datepickerPage.selectDatePickerWithDateRangeFromToday(
-  //   7,
-  //   20,
-  // );
-  // await pageManager.navigateTo.smartTablePage();
+  await page.locator("nb-card", { hasText: "Inline Form" }).screenshot({ path: "screenshots/form-layouts-page-after-submit-inline-form.png" });
+  await pageManager.navigateTo.datePickerPage();
+  await pageManager.datepickerPage.selectCommonDatePickerDateFromToday(100);
+  await pageManager.datepickerPage.selectDatePickerWithDateRangeFromToday(
+    7,
+    20,
+  );
+  await pageManager.navigateTo.smartTablePage();
 });

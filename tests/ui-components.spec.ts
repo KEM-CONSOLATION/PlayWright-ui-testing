@@ -3,7 +3,7 @@ import { NavigationPage } from "../page-objects/navigation-page";
 
 test.beforeEach(async ({ page }) => {
   await page.goto(
-    "https://playground.bondaracademy.com/pages/extra-components/drag-drop",
+    "/",
   );
   // await page.goto("https://playground.bondaracademy.com/pages/ios-dashboard");
 });
