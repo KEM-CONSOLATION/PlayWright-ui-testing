@@ -1,18 +1,21 @@
-import { test } from "@playwright/test";
+import { test } from "../fixture";
 import { PageManager } from "../page-objects/page-manager";
 import { faker } from "@faker-js/faker";
 
-test.beforeEach(async ({ page }) => {
-  await page.goto("/");
-});
+// let pageManager: PageManager;
 
-test("Navigate to form Layouts Page", async ({ page }) => {
-  const pageManager = new PageManager(page);
+// test.beforeEach(async ({ page }) => {
+//   await page.goto("/");
+//   pageManager = new PageManager(page);
+// });
+
+test("Navigate to form Layouts Page", async ({ pageManager }) => {
+  // const pageManager = new PageManager(page);
   await pageManager.navigateTo.formLayoutsPage();
 });
 
-test("Navigate to Charts Page", async ({ page }) => {
-  const pageManager = new PageManager(page);
+test("Navigate to Charts Page", async ({ pageManager }) => {
+  // const pageManager = new PageManager(page);
   await pageManager.navigateTo.chartsPage();
 });
 
@@ -21,13 +24,13 @@ test("Navigate to Auth Page", async ({ page }) => {
   await pageManager.navigateTo.authPage();
 });
 
-test("Navigate to Date Picker Page", async ({ page }) => {
-  const pageManager = new PageManager(page);
+test("Navigate to Date Picker Page", async ({ pageManager }) => {
+  // const pageManager = new PageManager(page);
   await pageManager.navigateTo.datePickerPage();
 });
 
-test("Navigate to form layouts page", async ({ page }) => {
-  const pageManager = new PageManager(page);
+test("Navigate to form layouts page", async ({ pageManager }) => {
+  // const pageManager = new PageManager(page);
   await pageManager.navigateTo.formLayoutsPage();
   await pageManager.datepickerPage.selectCommonDatePickerDateFromToday(100);
   await pageManager.datepickerPage.selectDatePickerWithDateRangeFromToday(
@@ -36,8 +39,8 @@ test("Navigate to form layouts page", async ({ page }) => {
   );
 });
 
-test.only("Parametrized page objects method", async ({ page }) => {
-  const pageManager = new PageManager(page);
+test.only("Parametrized page objects method", async ({page, pageManager }) => {
+  // const pageManager = new PageManager(page);
 
   const randomFullName = faker.person.fullName();
   const randomEmail = faker.internet.email({provider: "test.com"});
